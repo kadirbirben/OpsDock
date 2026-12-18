@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="sea" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a2c50"/>
+      <stop offset="100%" stop-color="#14497a"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sea)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <!-- Sample Campus / Industrial Site -->
+  <polygon points="80,120 1050,120 980,780 80,780" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+  <!-- Sample Pier -->
+  <rect x="980" y="380" width="420" height="95" rx="6" fill="#334155" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="1190" y="434" text-anchor="middle" fill="#fde68a" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700">MAIN PIER (SAMPLE)</text>
+  <!-- Sample Buildings -->
+  <rect x="140" y="180" width="260" height="150" rx="10" fill="#0f172a" stroke="#60a5fa" stroke-width="2"/>
+  <text x="270" y="262" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700">ADMIN BUILDING</text>
+  <rect x="140" y="420" width="360" height="220" rx="10" fill="#0f172a" stroke="#60a5fa" stroke-width="2"/>
+  <text x="320" y="538" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="20" font-weight="700">MAIN HANGAR / WORKSHOP</text>
+  <rect x="580" y="210" width="240" height="140" rx="10" fill="#0f172a" stroke="#60a5fa" stroke-width="2"/>
+  <text x="700" y="286" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="17" font-weight="700">SOCIAL BUILDING</text>
+  <text x="800" y="64" text-anchor="middle" fill="#93c5fd" font-family="Segoe UI, sans-serif" font-size="22" font-weight="700">OpsDock — Sample Facility Infrastructure Map (Replace via Map Upload)</text>
+</svg>

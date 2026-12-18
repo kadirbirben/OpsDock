@@ -1,0 +1,250 @@
+{
+  "info": {
+    "_postman_id": "opsdock-ifs-enterprise-integration-v3.5",
+    "name": "OpsDock Enterprise - IFS Applications 10 Entegrasyonu (Tek Master API)",
+    "description": "OpsDock IT Management System (OpsDock) ile IFS Applications 10 ERP sistemi arasındaki veri senkronizasyonu için REST API koleksiyonu.\n\nÖNEMLİ: Tüm aktarımlar (Zimmet, Envanter, Lisans/Sözleşme) tek bir uç noktaya (POST /api/v1/ifs/sync) yapılabilir. OpsDock gelen veriyi otomatik tanır.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://192.0.2.10:8000",
+      "type": "string"
+    },
+    {
+      "key": "apiToken",
+      "value": "opsdock_ifs_2ypX7WJlPWiIuiE7i8EFzy1zoObJBbWJYrpr",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "★ 1. [ÖNERİLEN] TEK ANA ENTEGRASYON KAPISI (POST /api/v1/ifs/sync)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  {\n    \"ZIMMET_NO\": \"ZIM-2026-0001\",\n    \"KISI\": \"18125\",\n    \"KISI_ADI\": \"Demo User\",\n    \"TCKN\": \"12345678901\",\n    \"EKIPMAN_KODU\": \"900-PC-0042\",\n    \"EKIPMAN_ADI\": \"Dell Latitude 5540 Laptop\",\n    \"SERI_NO\": \"8XYZ987\",\n    \"TESLIM_TARIHI\": \"2026-01-15\"\n  }\n]"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/ifs/sync",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "ifs",
+            "sync"
+          ]
+        },
+        "description": "IFS ERP'den ister Zimmet, ister Envanter, ister Lisans verisi gönderin. OpsDock verinin yapısını otomatik algılar ve ilgili modüle kaydeder."
+      }
+    },
+    {
+      "name": "★ 2. Tek API - Çoklu Modül Paketi (POST /api/v1/ifs/sync)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"custody\": [\n    {\n      \"ZIMMET_NO\": \"ZIM-2026-0002\",\n      \"KISI\": \"18125\",\n      \"KISI_ADI\": \"Demo User\",\n      \"EKIPMAN_KODU\": \"901-MOB-0012\",\n      \"EKIPMAN_ADI\": \"iPhone 15 128GB\"\n    }\n  ],\n  \"assets\": [\n    {\n      \"MchCode\": \"900-PC-0089\",\n      \"MchName\": \"HP ZBook Studio G9\",\n      \"SupMchCode\": \"900\",\n      \"GroupId\": \"IT\",\n      \"SerialNo\": \"5CD3129X\",\n      \"OperationalStatus\": \"InOperation\"\n    }\n  ],\n  \"contracts\": [\n    {\n      \"BelgeNo\": \"SOZ-2026-MICROSOFT\",\n      \"BelgeTanimi\": \"Microsoft 365 E3 Kurumsal Lisans\",\n      \"CariAdi\": \"Bilge Adam Bilgi Teknolojileri A.Ş.\",\n      \"Tutar\": 185000,\n      \"DovizKodu\": \"TRY\",\n      \"GecBasTar\": \"2026-01-01\",\n      \"GecBitTar\": \"2026-12-31\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/ifs/sync",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "ifs",
+            "sync"
+          ]
+        },
+        "description": "Tek bir HTTP isteğiyle Zimmet, Envanter ve Lisans kayıtlarını aynı anda gönderin."
+      }
+    },
+    {
+      "name": "3. Genel Durum & Sağlık Kontrolü (GET /api/v1/ifs/status)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/ifs/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "ifs",
+            "status"
+          ]
+        },
+        "description": "API bağlantısını ve anlık veri sayılarını kontrol eder."
+      }
+    },
+    {
+      "name": "4. Modül 1 (Özel Uç): Zimmet Aktarımı (POST /api/v1/ifs/custody-sync)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  {\n    \"ZIMMET_NO\": \"ZIM-2026-0003\",\n    \"KISI\": \"18125\",\n    \"KISI_ADI\": \"Demo User\",\n    \"TCKN\": \"12345678901\",\n    \"EKIPMAN_KODU\": \"900-PC-0055\",\n    \"EKIPMAN_ADI\": \"Lenovo ThinkPad P16\",\n    \"SERI_NO\": \"PF2X991A\",\n    \"TESLIM_TARIHI\": \"2026-02-01\"\n  }\n]"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/ifs/custody-sync",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "ifs",
+            "custody-sync"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Modül 2 (Özel Uç): Envanter Nesneleri (POST /api/v1/ifs/assets-sync)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  {\n    \"MchCode\": \"914-SW-001\",\n    \"MchName\": \"Cisco Catalyst 9300 48-Port Switch\",\n    \"SupMchCode\": \"914\",\n    \"GroupId\": \"IT\",\n    \"SerialNo\": \"FOC2345ABCD\",\n    \"OperationalStatus\": \"InOperation\",\n    \"PurchPrice\": 3500,\n    \"Currency\": \"USD\"\n  }\n]"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/ifs/assets-sync",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "ifs",
+            "assets-sync"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. Modül 3 (Özel Uç): IT Lisans & Sözleşmeler (POST /api/v1/ifs/contracts-sync)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apiToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  {\n    \"BelgeNo\": \"SOZ-2026-FORTINET\",\n    \"BelgeTanimi\": \"FortiGate 200F UTM Güvenlik Lisansı\",\n    \"CariAdi\": \"Netsis Bilişim Hizmetleri A.Ş.\",\n    \"CariNo\": \"CAR-00892\",\n    \"GecBasTar\": \"2026-03-01\",\n    \"GecBitTar\": \"2027-02-28\",\n    \"Tutar\": 12500,\n    \"DovizKodu\": \"USD\",\n    \"BelgeTuru\": \"Lisans\",\n    \"LisansTuru\": \"Yıllık\",\n    \"Adet\": 2\n  }\n]"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/ifs/contracts-sync",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "ifs",
+            "contracts-sync"
+          ]
+        }
+      }
+    }
+  ]
+}

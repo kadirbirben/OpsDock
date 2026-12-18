@@ -1,0 +1,171 @@
+@extends('layouts.app')
+@section('title', 'Yeni BT Lisansı & Sözleşme Ekle')
+
+@section('content')
+<div class="container-fluid py-3 px-4">
+    <!-- Üst Başlık & Geri Dön -->
+    <div class="d-flex align-items-center justify-content-between gap-3 mb-4 pb-3 border-bottom">
+        <div>
+            <a href="{{ route('contracts.index') }}" class="text-decoration-none text-muted fs-8 fw-semibold d-inline-flex align-items-center gap-1 mb-1">
+                <i class="bi bi-arrow-left"></i>
+                <span>Sözleşme Listesine Dön</span>
+            </a>
+            <h4 class="fw-bold mb-0 text-dark d-flex align-items-center gap-2">
+                <i class="bi bi-file-earmark-plus-fill text-primary"></i>
+                <span>Yeni BT Lisansı / Sözleşmesi Tanımla</span>
+            </h4>
+        </div>
+        <div>
+            <a href="{{ route('contracts.index') }}" class="btn btn-outline-secondary btn-sm px-3 fw-semibold">
+                İptal
+            </a>
+        </div>
+    </div>
+
+    @if($errors->any())
+    <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+        <div class="fw-bold mb-1"><i class="bi bi-exclamation-triangle-fill me-1"></i>Lütfen aşağıdaki hataları düzeltin:</div>
+        <ul class="mb-0 fs-8 ps-3">
+            @foreach($errors->all() as $err)
+            <li>{{ $err }}</li>
+            @endforeach
+        </ul>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    @endif
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-xl-8">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+                <form action="{{ route('contracts.store') }}" method="POST">
+                    @csrf
+                    <div class="card-body p-4">
+                        <!-- Temel Bilgiler Bölümü -->
+                        <h6 class="fw-bold text-dark mb-3 pb-2 border-bottom d-flex align-items-center gap-2">
+                            <i class="bi bi-info-circle-fill text-primary"></i>
+                            <span>Temel Sözleşme Bilgileri</span>
+                        </h6>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-dark fs-7">Sözleşme / Belge No <span class="text-danger">*</span></label>
+                                <input type="text" name="document_no" class="form-control form-control-sm font-monospace" 
+                                       value="{{ old('document_no') }}" placeholder="örn: SOZ-2026-IT-001" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-dark fs-7">Tedarikçi / Lisans Firması <span class="text-danger">*</span></label>
+                                <input type="text" name="vendor_name" class="form-control form-control-sm" 
+                                       value="{{ old('vendor_name') }}" placeholder="örn: Microsoft Corporation / Logo Yazılım" required>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-semibold text-dark fs-7">Sözleşme / Lisans Açıklaması <span class="text-danger">*</span></label>
+                                <input type="text" name="document_description" class="form-control form-control-sm" 
+                                       value="{{ old('document_description') }}" placeholder="örn: Microsoft 365 E3 Kurumsal Yıllık Lisans Aboneliği" required>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold text-dark fs-7">Tedarikçi Cari No (IFS)</label>
+                                <input type="text" name="vendor_no" class="form-control form-control-sm font-monospace" 
+                                       value="{{ old('vendor_no') }}" placeholder="örn: CARI-10293">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold text-dark fs-7">Şirket Kodu</label>
+                                <input type="text" name="company_code" class="form-control form-control-sm" 
+                                       value="{{ old('company_code', '10') }}">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold text-dark fs-7">Belge Türü</label>
+                                <select name="document_type" class="form-select form-select-sm">
+                                    <option value="Yazılım Lisansı" {{ old('document_type') == 'Yazılım Lisansı' ? 'selected' : '' }}>Yazılım Lisansı</option>
+                                    <option value="Bakım & Destek Sözleşmesi" {{ old('document_type') == 'Bakım & Destek Sözleşmesi' ? 'selected' : '' }}>Bakım & Destek Sözleşmesi</option>
+                                    <option value="Bulut Hizmeti (SaaS)" {{ old('document_type') == 'Bulut Hizmeti (SaaS)' ? 'selected' : '' }}>Bulut Hizmeti (SaaS)</option>
+                                    <option value="Donanım Garantisi" {{ old('document_type') == 'Donanım Garantisi' ? 'selected' : '' }}>Donanım Garantisi</option>
+                                    <option value="Danışmanlık Hizmeti" {{ old('document_type') == 'Danışmanlık Hizmeti' ? 'selected' : '' }}>Danışmanlık Hizmeti</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Geçerlilik ve Maliyet Bölümü -->
+                        <h6 class="fw-bold text-dark mb-3 pb-2 border-bottom d-flex align-items-center gap-2">
+                            <i class="bi bi-calendar2-check-fill text-success"></i>
+                            <span>Geçerlilik Tarihleri & Maliyet</span>
+                        </h6>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-dark fs-7">Başlangıç Tarihi</label>
+                                <input type="date" name="valid_from" class="form-control form-control-sm" value="{{ old('valid_from', date('Y-m-d')) }}">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-dark fs-7">Bitiş / Yenileme Tarihi <span class="text-danger">*</span></label>
+                                <input type="date" name="valid_to" class="form-control form-control-sm" value="{{ old('valid_to', date('Y-m-d', strtotime('+1 year'))) }}" required>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold text-dark fs-7">Sözleşme Bedeli</label>
+                                <input type="number" step="0.01" min="0" name="amount" class="form-control form-control-sm font-monospace" 
+                                       value="{{ old('amount', '0.00') }}">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold text-dark fs-7">Para Birimi <span class="text-danger">*</span></label>
+                                <select name="currency" class="form-select form-select-sm" required>
+                                    <option value="TRY" {{ old('currency', 'TRY') == 'TRY' ? 'selected' : '' }}>TRY (₺)</option>
+                                    <option value="USD" {{ old('currency') == 'USD' ? 'selected' : '' }}>USD ($)</option>
+                                    <option value="EUR" {{ old('currency') == 'EUR' ? 'selected' : '' }}>EUR (€)</option>
+                                    <option value="GBP" {{ old('currency') == 'GBP' ? 'selected' : '' }}>GBP (£)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold text-dark fs-7">Lisans Adedi / Kullanıcı Sayısı</label>
+                                <input type="number" min="1" name="quantity" class="form-control form-control-sm" value="{{ old('quantity', 1) }}">
+                            </div>
+                        </div>
+
+                        <!-- Lisans Detayları & Notlar -->
+                        <h6 class="fw-bold text-dark mb-3 pb-2 border-bottom d-flex align-items-center gap-2">
+                            <i class="bi bi-tag-fill text-warning"></i>
+                            <span>Lisanslama Detayları & Durum</span>
+                        </h6>
+
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold text-dark fs-7">Lisans Modeli</label>
+                                <input type="text" name="license_type" class="form-control form-control-sm" 
+                                       value="{{ old('license_type', 'Yıllık Abonelik') }}" placeholder="örn: Kullanıcı Başına / Yıllık">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold text-dark fs-7">Lisans Kaynağı / Distribütör</label>
+                                <input type="text" name="license_source" class="form-control form-control-sm" 
+                                       value="{{ old('license_source') }}" placeholder="örn: Arena / Penta / Doğrudan">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold text-dark fs-7">Durum <span class="text-danger">*</span></label>
+                                <select name="status" class="form-select form-select-sm" required>
+                                    <option value="active" {{ old('status', 'active') == 'active' ? 'selected' : '' }}>Aktif</option>
+                                    <option value="cancelled" {{ old('status') == 'cancelled' ? 'selected' : '' }}>İptal / Feshedildi</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-semibold text-dark fs-7">Açıklama / Özel Notlar</label>
+                                <textarea name="notes" rows="3" class="form-control form-control-sm" placeholder="Sözleşme yenileme şartları, SLA taahhütleri vb.">{{ old('notes') }}</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer bg-light border-top p-3 d-flex align-items-center justify-content-between">
+                        <a href="{{ route('contracts.index') }}" class="btn btn-secondary btn-sm px-3 fw-semibold">
+                            İptal
+                        </a>
+                        <button type="submit" class="btn btn-primary btn-sm px-4 fw-bold d-inline-flex align-items-center gap-1.5 shadow-sm">
+                            <i class="bi bi-check-lg fs-6"></i>
+                            <span>Sözleşmeyi Kaydet</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
